@@ -35,7 +35,7 @@ public class TeleopTest extends OpMode {
 
     private Pose savedPose = null;
     private Pose savedPose2 = null;
-    private boolean weaverDriving = false;
+    private boolean isDriving = false;
     private boolean hasRumbled = false;
 
     private boolean lastUp = false;
@@ -61,7 +61,7 @@ public class TeleopTest extends OpMode {
     public void loop() {
 
 
-        // Dpad pedro functions
+        // Dpad Pedro functions
         //------------------------------------------------------------------------
 //        if (gamepad1.dpad_left && !lastDpadLeft) {
 //            savedPose = follower.pose();
@@ -80,7 +80,7 @@ public class TeleopTest extends OpMode {
 //                    .linear(currentPose, savedPose);
 //
 //            follower.follow(path);
-//            weaverDriving = true;
+//            isDriving = true;
 //        }
 //        lastDpadRight = gamepad1.dpad_right;
 //
@@ -91,21 +91,22 @@ public class TeleopTest extends OpMode {
 //                    .linear(currentPose, savedPose2);
 //
 //            follower.follow(path);
-//            weaverDriving = true;
+//            isDriving = true;
 //        }
 //        lastDown = gamepad1.dpad_down;
         //------------------------------------------------------------------------
 
 
-        // I have some questions
+        // DRIVING
+        // Checking if robot is following Pedro path, if not, use manual drive
         //------------------------------------------------------------------------
-        if (weaverDriving) {
+        if (isDriving) {
             if (!follower.isBusy() || Math.abs(gamepad1.left_stick_y) > 0.1 || Math.abs(gamepad1.left_stick_x) > 0.1 || Math.abs(gamepad1.right_stick_x) > 0.1) {
-                weaverDriving = false;
+                isDriving = false;
             }
         }
 
-        if (!weaverDriving) {
+        if (!isDriving) {
             follower.manual(
                     Math.signum(-gamepad1.left_stick_y) * Math.pow(Math.abs(gamepad1.left_stick_y), 1.25),
                     Math.signum(-gamepad1.left_stick_x) * Math.pow(Math.abs(gamepad1.left_stick_x), 1.25),
@@ -173,18 +174,19 @@ public class TeleopTest extends OpMode {
         //------------------------------------------------------------------------
 
 
-        // Flower servos?
+        // Flower servos
         //------------------------------------------------------------------------
-        if (gamepad1.y && !lastYButtonPressed) {
-            rampServoToggled = !rampServoToggled;
-        }
-        lastYButtonPressed = gamepad1.y;
+//        if (gamepad1.y && !lastYButtonPressed) {
 
-        if (rampServoToggled) {
-            servo.servoUp();
-        } else {
-            servo.servoDown();
-        }
+//            rampServoToggled = !rampServoToggled;
+//        }
+//        lastYButtonPressed = gamepad1.y;
+//
+//        if (rampServoToggled) {
+//            servo.servoUp();
+//        } else {
+//            servo.servoDown();
+//        }
         //------------------------------------------------------------------------
 
 
@@ -203,11 +205,14 @@ public class TeleopTest extends OpMode {
 
         // Telemetry
         //------------------------------------------------------------------------
-        telemetry.addData("Target RPM", ShooterSubclass.targetRPM);
-        telemetry.addData("Actual RPM", shooter.getRPM());
-        telemetry.addData("RPM Error",
-                ShooterSubclass.targetRPM - shooter.getRPM());
-        telemetry.addData("Servo Pos", servo.getHoldPosition());
+        telemetry.addData("Left Stick Y", gamepad2.left_stick_y);
+        telemetry.addData("Left Stick X", gamepad2.left_stick_x);
+        telemetry.addData("Right Stick X", gamepad2.right_stick_x);
+//        telemetry.addData("Target RPM", ShooterSubclass.targetRPM);
+//        telemetry.addData("Actual RPM", shooter.getRPM());
+//        telemetry.addData("RPM Error",
+//                ShooterSubclass.targetRPM - shooter.getRPM());
+//        telemetry.addData("Servo Pos", servo.getHoldPosition());
         telemetry.update();
         //------------------------------------------------------------------------
     }
