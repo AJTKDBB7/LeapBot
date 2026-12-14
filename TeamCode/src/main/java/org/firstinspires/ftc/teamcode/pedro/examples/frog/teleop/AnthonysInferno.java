@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.pedro.examples.frog.teleop;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -11,13 +12,13 @@ import com.skeletonarmy.marrow.weaver.PedroPathingConverter;
 import com.skeletonarmy.marrow.weaver.Weaver;
 import com.skeletonarmy.marrow.zones.Point;
 
-import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.ServoSubclass;
-import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.ShooterSubclass;
-import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.TransferSubclass;
+import org.firstinspires.ftc.teamcode.pedro.subclasses.ServoSubclass;
+import org.firstinspires.ftc.teamcode.pedro.subclasses.ShooterSubclass;
+import org.firstinspires.ftc.teamcode.pedro.subclasses.TransferSubclass;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.util.Random;
-
+@Disabled
 @TeleOp(name = "Anthony's Inferno")
 public class AnthonysInferno extends OpMode {
 

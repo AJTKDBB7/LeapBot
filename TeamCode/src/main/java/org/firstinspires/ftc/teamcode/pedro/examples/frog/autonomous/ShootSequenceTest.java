@@ -17,10 +17,10 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.ServoSubclass;
-import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.ShootSequence;
-import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.ShooterSubclass;
-import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.TransferSubclass;
+import org.firstinspires.ftc.teamcode.pedro.subclasses.ServoSubclass;
+import org.firstinspires.ftc.teamcode.pedro.subclasses.ShootSequence;
+import org.firstinspires.ftc.teamcode.pedro.subclasses.ShooterSubclass;
+import org.firstinspires.ftc.teamcode.pedro.subclasses.TransferSubclass;
 
 @Autonomous(name = "SST Back Wall Left Park", group = "Autonomous")
 public class ShootSequenceTest extends LinearOpMode {
