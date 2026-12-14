@@ -1,15 +1,14 @@
-package org.firstinspires.ftc.teamcode.pedro;
+package org.firstinspires.ftc.teamcode.pedro.Frog;
 
-import com.pedropathing.algorithm.Foresight;
 import com.pedropathing.revhub.drivetrains.Mecanum;
 import com.pedropathing.revhub.localizers.PinpointLocalizer;
 import com.pedropathing.tuning.autotune.Procedure;
 import com.pedropathing.tuning.autotune.Tuner;
 
-import org.firstinspires.ftc.teamcode.pedro.procedures.ForesightTuner;
-import org.firstinspires.ftc.teamcode.pedro.procedures.MecanumTuner;
-import org.firstinspires.ftc.teamcode.pedro.procedures.PinpointTuner;
-import org.firstinspires.ftc.teamcode.pedro.procedures.Tests;
+import org.firstinspires.ftc.teamcode.pedro.Frog.procedures.ForesightTuner;
+import org.firstinspires.ftc.teamcode.pedro.Frog.procedures.MecanumTuner;
+import org.firstinspires.ftc.teamcode.pedro.Frog.procedures.PinpointTuner;
+import org.firstinspires.ftc.teamcode.pedro.Frog.procedures.Tests;
 
 public class Tuning {
     @Tuner

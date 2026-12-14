@@ -16,10 +16,10 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-import org.firstinspires.ftc.teamcode.pedro.Constants;
-import org.firstinspires.ftc.teamcode.pedro.subclasses.ServoSubclass;
-import org.firstinspires.ftc.teamcode.pedro.subclasses.ShooterSubclass;
-import org.firstinspires.ftc.teamcode.pedro.subclasses.TransferSubclass;
+import org.firstinspires.ftc.teamcode.pedro.Frog.Constants;
+import org.firstinspires.ftc.teamcode.pedro.Frog.subclasses.ServoSubclass;
+import org.firstinspires.ftc.teamcode.pedro.Frog.subclasses.ShooterSubclass;
+import org.firstinspires.ftc.teamcode.pedro.Frog.subclasses.TransferSubclass;
 
 @Autonomous(name = "Back Wall Left Park", group = "Autonomous")
 public class BioBuzzAutoWShoot11 extends LinearOpMode {

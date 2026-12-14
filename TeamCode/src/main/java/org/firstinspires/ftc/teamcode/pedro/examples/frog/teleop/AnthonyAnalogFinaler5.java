@@ -6,10 +6,10 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import org.firstinspires.ftc.teamcode.pedro.Constants;
-import org.firstinspires.ftc.teamcode.pedro.subclasses.ServoSubclass;
-import org.firstinspires.ftc.teamcode.pedro.subclasses.ShooterSubclass;
-import org.firstinspires.ftc.teamcode.pedro.subclasses.TransferSubclass;
+import org.firstinspires.ftc.teamcode.pedro.Frog.Constants;
+import org.firstinspires.ftc.teamcode.pedro.Frog.subclasses.ServoSubclass;
+import org.firstinspires.ftc.teamcode.pedro.Frog.subclasses.ShooterSubclass;
+import org.firstinspires.ftc.teamcode.pedro.Frog.subclasses.TransferSubclass;
 
 import static com.pedropathing.api.Paths.line;
 @Disabled

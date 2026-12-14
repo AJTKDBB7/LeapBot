@@ -15,7 +15,7 @@
 //import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 //import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 //
-//import org.firstinspires.ftc.teamcode.pedro.Constants;
+//import org.firstinspires.ftc.teamcode.pedro.Frog.Constants;
 //import org.firstinspires.ftc.teamcode.pedro.examples.subclasses.IntakeSubclass;
 //import org.firstinspires.ftc.teamcode.pedro.examples.subclasses.ServoSubclass;
 //import org.firstinspires.ftc.teamcode.pedro.examples.subclasses.ShooterSubclass;
