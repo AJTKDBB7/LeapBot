@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 @TeleOp(name = "Basic")
 public class BasicDriving extends OpMode {
     DriveTypes driveTypes = new DriveTypes();
-    double forward, strafe, rotate;
+    double forward, strafe, rotate, intake;
     boolean drive;
 
     @Override
@@ -16,12 +16,20 @@ public class BasicDriving extends OpMode {
 
     @Override
     public void loop() {
-        forward = gamepad1.left_stick_y;
-        strafe = gamepad1.left_stick_x;
-        rotate = gamepad1.right_stick_x;
+        forward = gamepad2.left_stick_y;
+        strafe = gamepad2.left_stick_x;
+        rotate = gamepad2.right_stick_x;
+        intake = gamepad2.right_trigger;
 
-        if (gamepad1.dpad_up) {
+        if (gamepad2.dpad_up) {
             drive = !drive;
+        }
+
+        if (intake > .1) {
+            driveTypes.intakeMotor.setPower(0.5);
+        }
+        else if (intake <= .1) {
+            driveTypes.intakeMotor.setPower(0);
         }
 
         if (drive) {
