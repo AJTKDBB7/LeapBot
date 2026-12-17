@@ -1,0 +1,218 @@
+package org.firstinspires.ftc.teamcode.Leap;
+
+import static com.pedropathing.api.Paths.line;
+
+import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.frog.FrogConstants;
+import org.firstinspires.ftc.teamcode.frog.subclasses.ServoSubclass;
+import org.firstinspires.ftc.teamcode.frog.subclasses.ShooterSubclass;
+import org.firstinspires.ftc.teamcode.frog.subclasses.TransferSubclass;
+
+@TeleOp(name = "Test")
+public class TeleopTest extends OpMode {
+
+    private Follower follower;
+
+    private ShooterSubclass shooter;
+    private TransferSubclass transfer;
+    private ServoSubclass servo;
+
+    //------------------------------------------------------------------------
+    private boolean holdServoToggled = false;
+    private boolean lastRB = false;
+    private boolean rampServoToggled = false;
+    private boolean lastYButtonPressed = false;
+
+    private boolean lastDpadUp = false;
+    private boolean lastDpadDown = false;
+    private boolean lastA = false;
+    private boolean lastB = false;
+
+    private Pose savedPose = null;
+    private Pose savedPose2 = null;
+    private boolean isDriving = false;
+    private boolean hasRumbled = false;
+
+    private boolean lastUp = false;
+    private boolean lastDown = false;
+    private boolean lastDpadLeft = false;
+    private boolean lastDpadRight = false;
+    //------------------------------------------------------------------------
+
+    @Override
+    public void init() {
+        follower = FrogConstants.create(hardwareMap);
+
+        shooter = new ShooterSubclass();
+        transfer = new TransferSubclass();
+        servo = new ServoSubclass();
+
+        shooter.init(hardwareMap);
+        transfer.init(hardwareMap);
+        servo.init(hardwareMap);
+    }
+
+    @Override
+    public void loop() {
+
+
+        // Dpad Pedro functions
+        //------------------------------------------------------------------------
+//        if (gamepad1.dpad_left && !lastDpadLeft) {
+//            savedPose = follower.pose();
+//        }
+//        lastDpadLeft = gamepad1.dpad_left;
+//
+//        if (gamepad1.dpad_up && !lastUp) {
+//            savedPose2 = follower.pose();
+//        }
+//        lastUp = gamepad1.dpad_up;
+//
+//        if (gamepad1.dpad_right && !lastDpadRight && savedPose != null) {
+//            Pose currentPose = follower.pose();
+//
+//            Path path = line(currentPose, savedPose)
+//                    .linear(currentPose, savedPose);
+//
+//            follower.follow(path);
+//            isDriving = true;
+//        }
+//        lastDpadRight = gamepad1.dpad_right;
+//
+//        if (gamepad1.dpad_down && !lastDown && savedPose2 != null) {
+//            Pose currentPose = follower.pose();
+//
+//            Path path = line(currentPose, savedPose2)
+//                    .linear(currentPose, savedPose2);
+//
+//            follower.follow(path);
+//            isDriving = true;
+//        }
+//        lastDown = gamepad1.dpad_down;
+        //------------------------------------------------------------------------
+
+
+        // DRIVING
+        // Checking if robot is following Pedro path, if not, use manual drive
+        //------------------------------------------------------------------------
+        if (isDriving) {
+            if (!follower.isBusy() || Math.abs(gamepad1.left_stick_y) > 0.1 || Math.abs(gamepad1.left_stick_x) > 0.1 || Math.abs(gamepad1.right_stick_x) > 0.1) {
+                isDriving = false;
+            }
+        }
+
+        if (!isDriving) {
+            follower.manual(
+                    Math.signum(-gamepad1.left_stick_y) * Math.pow(Math.abs(gamepad1.left_stick_y), 1.25),
+                    Math.signum(-gamepad1.left_stick_x) * Math.pow(Math.abs(gamepad1.left_stick_x), 1.25),
+                    Math.signum(-gamepad1.right_stick_x) * Math.pow(Math.abs(gamepad1.right_stick_x), 1.25)
+            );
+        }
+        //------------------------------------------------------------------------
+
+
+        follower.update();
+
+
+        // face button functions
+        //------------------------------------------------------------------------
+//        if (gamepad1.x) {
+//            transfer.transferShoot();
+//        } else if (gamepad1.left_trigger > 0.05) {
+//            transfer.setTransferPower(gamepad1.left_trigger);
+//        } else if (gamepad1.left_bumper) {
+//            transfer.transferReverse();
+//        } else {
+//            transfer.transferOff();
+//        }
+//        if (gamepad1.right_trigger > 0.05) {
+//            shooter.shooterOn(ShooterSubclass.targetRPM);
+//            if (shooter.isAtVelocity(ShooterSubclass.targetRPM) && !hasRumbled) {
+//                gamepad1.rumble(500);
+//                hasRumbled = true;
+//            }
+//        } else {
+//            shooter.shooterOff();
+//            hasRumbled = false;
+//        }
+//        shooter.update();
+        //------------------------------------------------------------------------
+
+
+        // Adjusting target rpm
+        //------------------------------------------------------------------------
+//        if (gamepad2.start) {
+//            if (gamepad2.dpad_up && !lastDpadUp) {
+//                ShooterSubclass.adjustTargetRPM(5);
+//            }
+//            if (gamepad2.dpad_down && !lastDpadDown) {
+//                ShooterSubclass.adjustTargetRPM(-5);
+//            }
+//        }
+//        lastDpadUp = gamepad2.dpad_up;
+//        lastDpadDown = gamepad2.dpad_down;
+        //------------------------------------------------------------------------
+
+
+        // Shooter toggle
+        //------------------------------------------------------------------------
+//        if (gamepad1.right_bumper && !lastRB) {
+//            holdServoToggled = !holdServoToggled;
+//        }
+//        lastRB = gamepad1.right_bumper;
+//
+//        if (holdServoToggled) {
+//            servo.servoShoot();
+//        } else {
+//            servo.servoBlock();
+//        }
+        //------------------------------------------------------------------------
+
+
+        // Flower servos
+        //------------------------------------------------------------------------
+//        if (gamepad1.y && !lastYButtonPressed) {
+
+//            rampServoToggled = !rampServoToggled;
+//        }
+//        lastYButtonPressed = gamepad1.y;
+//
+//        if (rampServoToggled) {
+//            servo.servoUp();
+//        } else {
+//            servo.servoDown();
+//        }
+        //------------------------------------------------------------------------
+
+
+        // Preset RPM targets
+        //------------------------------------------------------------------------
+//        if (gamepad2.a && !lastA) {
+//            ShooterSubclass.setTargetRPM(3300);
+//        }
+//        if (gamepad2.b && !lastB) {
+//            ShooterSubclass.setTargetRPM(3500);
+//        }
+//        lastA = gamepad2.a;
+//        lastB = gamepad2.b;
+        //------------------------------------------------------------------------
+
+
+        // Telemetry
+        //------------------------------------------------------------------------
+        telemetry.addData("Left Stick Y", gamepad2.left_stick_y);
+        telemetry.addData("Left Stick X", gamepad2.left_stick_x);
+        telemetry.addData("Right Stick X", gamepad2.right_stick_x);
+//        telemetry.addData("Target RPM", ShooterSubclass.targetRPM);
+//        telemetry.addData("Actual RPM", shooter.getRPM());
+//        telemetry.addData("RPM Error",
+//                ShooterSubclass.targetRPM - shooter.getRPM());
+//        telemetry.addData("Servo Pos", servo.getHoldPosition());
+        telemetry.update();
+        //------------------------------------------------------------------------
+    }
+}
