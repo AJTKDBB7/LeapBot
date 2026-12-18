@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Leap.BasicDrive;
 
+import com.qualcomm.hardware.motors.RevRoboticsUltraPlanetaryHdHexMotor;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -41,34 +42,34 @@ public class DriveTypes{
         imu.initialize(new IMU.Parameters(revOrientation));
     }
 
-    public void robotDrive(double forward, double strafe, double rotate) {
-        double frontLeft = forward + strafe + rotate;
-        double backLeft = forward - strafe + rotate;
-        double frontRight = forward - strafe - rotate;
-        double backRight = forward + strafe - rotate;
+//    public void robotDrive(double forward, double strafe, double rotate) {
+//        double frontLeft = forward + strafe + rotate;
+//        double backLeft = forward - strafe + rotate;
+//        double frontRight = forward - strafe - rotate;
+//        double backRight = forward + strafe - rotate;
+//
+//        double maxPower = 1.0;
+//        double maxSpeed = 1.0;
+//
+//        maxPower = Math.max(maxPower, Math.abs(frontLeft));
+//        maxPower = Math.max(maxPower, Math.abs(backLeft));
+//        maxPower = Math.max(maxPower, Math.abs(frontRight));
+//        maxPower = Math.max(maxPower, Math.abs(backRight));
+//
+//        frontLeftMotor.setPower(maxSpeed + (frontLeft / maxPower));
+//        frontLeftMotor.setPower(maxSpeed + (backLeft / maxPower));
+//        frontLeftMotor.setPower(maxSpeed + (frontRight / maxPower));
+//        frontLeftMotor.setPower(maxSpeed + (backRight / maxPower));
+//    }
 
-        double maxPower = 1.0;
-        double maxSpeed = 1.0;
-
-        maxPower = Math.max(maxPower, Math.abs(frontLeft));
-        maxPower = Math.max(maxPower, Math.abs(backLeft));
-        maxPower = Math.max(maxPower, Math.abs(frontRight));
-        maxPower = Math.max(maxPower, Math.abs(backRight));
-
-        frontLeftMotor.setPower(maxSpeed + (frontLeft / maxPower));
-        frontLeftMotor.setPower(maxSpeed + (backLeft / maxPower));
-        frontLeftMotor.setPower(maxSpeed + (frontRight / maxPower));
-        frontLeftMotor.setPower(maxSpeed + (backRight / maxPower));
-    }
-
-    public void fieldDrive(double forward, double strafe, double rotate) {
-        double theta = Math.atan2(forward, strafe);
-        double r = Math.hypot(strafe, forward);
-
-        theta = AngleUnit.normalizeRadians(theta -
-                imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS));
-        double newForward = r * Math.sin(theta);
-        double newStrafe = r * Math.cos(theta);
-        fieldDrive(newForward, newStrafe, rotate);
-    }
+//    public void fieldDrive(double forward, double strafe, double rotate) {
+//        double theta = Math.atan2(forward, strafe);
+//        double r = Math.hypot(strafe, forward);
+//
+//        theta = AngleUnit.normalizeRadians(theta -
+//                imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS));
+//        double newForward = r * Math.sin(theta);
+//        double newStrafe = r * Math.cos(theta);
+//        fieldDrive(newForward, newStrafe, rotate);
+//    }
 }

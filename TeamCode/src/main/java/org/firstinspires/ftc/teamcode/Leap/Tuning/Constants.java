@@ -45,15 +45,12 @@ public class Constants {
         )));
     });
 
+    
     //public static ForesightConfig foresightConfig = new ForesightConfig();
     //Will add foresight values from documentation when process of getting tuning values is
     //available and has been completed
 
-//    public static Follower create(HardwareMap h) {
-//        return new Follower(
-//                new PinpointLocalizer(h, localizerConfig),
-//                new Mecanum(h, drivetrainConfig),
-//                new Foresight(foresightConfig)
-//        );
-//    }
+    public static Follower create(HardwareMap h) {
+        return null;
+    }
 }
